@@ -1,6 +1,6 @@
 /*
  * semanticcms-core-servlet - Java API for modeling web page content and relationships in a Servlet environment.
- * Copyright (C) 2016, 2017, 2019, 2020, 2021, 2022  AO Industries, Inc.
+ * Copyright (C) 2016, 2017, 2019, 2020, 2021, 2022, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -23,19 +23,10 @@
 
 package com.semanticcms.core.servlet;
 
-import com.aoapps.servlet.filter.FunctionContextCallable;
-import com.aoapps.servlet.filter.FunctionContextRunnable;
-import java.util.concurrent.Callable;
-
 /**
  * Per-context executors for concurrent processing.
- * Passes the following {@link ThreadLocal}-based items to submitted tasks:
- * <ul>
- *   <li>Internationalization context (via parent class): {@link com.aoapps.hodgepodge.i18n.I18nThreadLocalCallable} and {@link com.aoapps.hodgepodge.i18n.I18nThreadLocalRunnable}</li>
- *   <li>FunctionContext: {@link FunctionContextCallable} and {@link FunctionContextRunnable}</li>
- *   <li>PageContext: {@link PageContextCallable} and {@link PageContextRunnable}</li>
- * </ul>
  */
+// TODO: 3.0.0: Remove this and use com.aoapps.concurrent.Executors directly
 public class Executors extends com.aoapps.concurrent.Executors {
 
   /**
@@ -43,23 +34,5 @@ public class Executors extends com.aoapps.concurrent.Executors {
    */
   Executors() {
     // Do nothing
-  }
-
-  @Override
-  protected <T> Callable<T> wrap(Callable<T> task) {
-    return new PageContextCallable<>(
-        new FunctionContextCallable<>(
-            super.wrap(task)
-        )
-    );
-  }
-
-  @Override
-  protected Runnable wrap(Runnable task) {
-    return new PageContextRunnable(
-        new FunctionContextRunnable(
-            super.wrap(task)
-        )
-    );
   }
 }

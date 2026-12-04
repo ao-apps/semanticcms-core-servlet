@@ -24,6 +24,8 @@
 package com.semanticcms.core.servlet;
 
 import com.aoapps.lang.concurrent.CallableE;
+import com.aoapps.lang.concurrent.TaskWrappers;
+import com.aoapps.lang.concurrent.ThreadLocalsTaskWrapper;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -52,12 +54,24 @@ public final class PageContext {
     throw new AssertionError();
   }
 
+  /**
+   * Make private once {@link com.semanticcms.core.servlet.PageContextCallable} is removed.
+   */
   static final ThreadLocal<ServletContext> servletContext = new ThreadLocal<>();
 
+  /**
+   * Make private once {@link com.semanticcms.core.servlet.PageContextCallable} is removed.
+   */
   static final ThreadLocal<HttpServletRequest> request = new ThreadLocal<>();
 
+  /**
+   * Make private once {@link com.semanticcms.core.servlet.PageContextCallable} is removed.
+   */
   static final ThreadLocal<HttpServletResponse> response = new ThreadLocal<>();
 
+  /**
+   * Make private once {@link com.semanticcms.core.servlet.PageContextCallable} is removed.
+   */
   static final ThreadLocal<PrintWriter> out = new ThreadLocal<>();
 
   @FunctionalInterface
@@ -633,5 +647,9 @@ public final class PageContext {
       out.set(o);
     }
     return o;
+  }
+
+  static {
+    TaskWrappers.register(new ThreadLocalsTaskWrapper(servletContext, request, response, out));
   }
 }
