@@ -37,9 +37,9 @@ along with semanticcms-core-servlet.  If not, see <https://www.gnu.org/licenses/
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-30T18:16:13-05:00"
-    dateModified="2026-12-04T22:11:18Z"
+    dateModified="2026-12-06T03:49:56Z"
   >
-    <c:set var="latestRelease" value="2.0.0" />
+    <c:set var="latestRelease" value="2.2.0" />
     <c:if test="${
       fn:endsWith('@{project.version}', '-SNAPSHOT')
       and !fn:endsWith('@{project.version}', '-POST-SNAPSHOT')
@@ -51,12 +51,21 @@ along with semanticcms-core-servlet.  If not, see <https://www.gnu.org/licenses/
         groupId="@{project.groupId}"
         artifactId="@{documented.artifactId}"
         scmUrl="@{project.scm.url}"
-      >
-        <ul>
-          <li>Using new <code>TaskWrapper</code> API and registry to support greater dependency decoupling.</li>
-        </ul>
-      </changelog:release>
+      />
     </c:if>
+
+    <changelog:release
+      projectName="@{documented.name}"
+      version="2.2.0"
+      datePublished="2026-12-06T03:49:56Z"
+      groupId="@{project.groupId}"
+      artifactId="@{documented.artifactId}"
+      scmUrl="@{project.scm.url}"
+    >
+      <ul>
+        <li>Using new <code>TaskWrapper</code> API and registry to support greater dependency decoupling.</li>
+      </ul>
+    </changelog:release>
 
     <changelog:release
       projectName="@{documented.name}"
